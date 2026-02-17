@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEŞKİLAT | Grand RP Ailesi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blood-red: #8B0000;
+            --dark-gold: #D4AF37;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --smoke: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: #fff;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+        }
+
+        .smoke {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.08"/></svg>');
+            animation: smokeMove 20s ease-in-out infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes smokeMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, -20px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--dark-gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            letter-spacing: 4px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: 'TEŞKİLAT';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(139, 0, 0, 0.5);
+            z-index: -1;
+            transform: translate(3px, 3px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--dark-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--blood-red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            color: var(--dark-gold);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            text-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.8),
+                0 0 60px rgba(139, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .hero-content h1::before {
+            content: '❖';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--blood-red);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.2); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            border-left: 3px solid var(--blood-red);
+            padding-left: 20px;
+            text-align: left;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border: 2px solid var(--dark-gold);
+            background: transparent;
+            color: var(--dark-gold);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: var(--dark-gold);
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--blood-red);
+            border-color: var(--blood-red);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #a00000;
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.8);
+        }
+
+        /* Leaders Section */
+        .leaders {
+            padding: 100px 50px;
+            background: linear-gradient(to bottom, var(--black), var(--dark-gray));
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--dark-gold);
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--blood-red), transparent);
+        }
+
+        .leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .leader-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .leader-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--blood-red), var(--dark-gold), var(--blood-red));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .leader-card:hover::before {
+            opacity: 1;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border-color: transparent;
+        }
+
+        .leader-rank {
+            font-size: 0.9rem;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .leader-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .leader-title {
+            color: var(--dark-gold);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .leader-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--dark-gold);
+            font-weight: 900;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* Join Section */
+        .join {
+            padding: 100px 50px;
+            background: var(--dark-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .join::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(139, 0, 0, 0.03) 10px,
+                rgba(139, 0, 0, 0.03) 20px
+            );
+            animation: moveStripes 20s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .join-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .requirements {
+            list-style: none;
+            text-align: left;
+            margin: 40px 0;
+        }
+
+        .requirements li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .requirements li:hover {
+            color: var(--dark-gold);
+            padding-left: 10px;
+        }
+
+        .requirements li::before {
+            content: '▸';
+            color: var(--blood-red);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px;
+            text-align: center;
+            color: #666;
+        }
+
+        .footer-text {
+            font-family: 'Cinzel', serif;
+            color: var(--dark-gold);
+            margin-bottom: 10px;
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--blood-red);
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--dark-gold);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 85px, 0); }
+            20% { clip: rect(63px, 9999px, 130px, 0); }
+            40% { clip: rect(25px, 9999px, 15px, 0); }
+            60% { clip: rect(88px, 9999px, 95px, 0); }
+            80% { clip: rect(45px, 9999px, 60px, 0); }
+            100% { clip: rect(15px, 9999px, 110px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(20px, 9999px, 45px, 0); }
+            40% { clip: rect(90px, 9999px, 120px, 0); }
+            60% { clip: rect(35px, 9999px, 75px, 0); }
+            80% { clip: rect(70px, 9999px, 95px, 0); }
+            100% { clip: rect(10px, 9999px, 60px, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 0.8rem;
+            }
+
+            .hero-content h1 {
+                letter-spacing: 3px;
+            }
+
+            .leaders-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stats {
+                gap: 30px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 20px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="smoke"></div>
+    </div>
+
+    <header>
+        <div class="logo">TEŞKİLAT</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#anasayfa">Ana Sayfa</a></li>
+                <li><a href="#liderler">Liderler</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#katil">Katıl</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="anasayfa">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="TEŞKİLAT">TEŞKİLAT</h1>
+            <p class="subtitle">Grand RP Ailesi</p>
+            <p class="tagline">"Gölgelerde yürürüz, sessizce hüküm süreriz. Los Santos'un karanlık yüzü, burada liderler doğar."</p>
+            <div class="cta-buttons">
+                <a href="#katil" class="btn btn-primary">Aileye Katıl</a>
+                <a href="#hakkimizda" class="btn">Daha Fazla</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="leaders" id="liderler">
+        <h2 class="section-title scroll-reveal">AİLE LİDERLERİ</h2>
+        <div class="leaders-grid">
+            <div class="leader-card scroll-reveal">
+                <div class="leader-icon">👑</div>
+                <div class="leader-rank">1. Sahip</div>
+                <h3 class="leader-name">Gölge Sensei</h3>
+                <p class="leader-title">Kurucu & Stratejist</p>
+            </div>
+            <div class="leader-card scroll-reveal">
+                <div class="leader-icon">⚔️</div>
+                <div class="leader-rank">2. Sahip</div>
+                <h3 class="leader-name">Here Tes</h3>
+                <p class="leader-title">Operasyon Lideri</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="hakkimizda">
+        <div class="about-content">
+            <h2 class="section-title scroll-reveal">HAKKIMIZDA</h2>
+            <p class="about-text scroll-reveal">
+                Teşkilat, Los Santos'un en organize ve disiplinli ailelerinden biridir. 
+                Gölgelerde çalışır, hedeflerimize sessizce ulaşırız. 
+                Kardeşlik, sadakat ve güç üzerine kurulu yapımızla Grand RP'de 
+                korkulan ve saygı duyulan bir isim olduk.
+            </p>
+            <p class="about-text scroll-reveal">
+                Her üyemiz ailemizin bir parçasıdır. Birimiz hepimiz, hepimiz birimiz için.
+            </p>
+            
+            <div class="stats">
+                <div class="stat-item scroll-reveal">
+                    <span class="stat-number" data-target="50">0</span>
+                    <span class="stat-label">Aktif Üye</span>
+                </div>
+                <div class="stat-item scroll-reveal">
+                    <span class="stat-number" data-target="100">0</span>
+                    <span class="stat-label">Başarılı Operasyon</span>
+                </div>
+                <div class="stat-item scroll-reveal">
+                    <span class="stat-number" data-target="365">0</span>
+                    <span class="stat-label">Gün Aktif</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="join" id="katil">
+        <div class="join-content">
+            <h2 class="section-title scroll-reveal">AİLEYE KATIL</h2>
+            <p class="about-text scroll-reveal">
+                Teşkilat'a katılmak için aşağıdaki kriterleri karşılaman gerekiyor. 
+                Eğer kendine güveniyorsan, başvurunu bekliyoruz.
+            </p>
+            
+            <ul class="requirements scroll-reveal">
+                <li>Minimum 15 yaşında olmak</li>
+                <li>Aktif olarak Grand RP oynamak</li>
+                <li>Discord üzerinden iletişim kurabilmek</li>
+                <li>Roleplay tecrübesine sahip olmak</li>
+                <li>Sadakat ve disiplin ilkelerine uymak</li>
+                <li>Aile kurallarına tam uyum sağlamak</li>
+            </ul>
+
+            <div class="cta-buttons scroll-reveal" style="justify-content: center;">
+                <a href="#" class="btn btn-primary" onclick="showDiscord()">Discord Başvuru</a>
+                <a href="#" class="btn" onclick="showRules()">Kuralları Gör</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-text">TEŞKİLAT</p>
+        <p>&copy; 2025 Grand RP Ailesi. Tüm hakları saklıdır.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: #444;">Gölge Sensei & Here Tes Yönetiminde</p>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate numbers
+                    if (entry.target.querySelector('.stat-number')) {
+                        animateNumber(entry.target.querySelector('.stat-number'));
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+
+        // Number Animation
+        function animateNumber(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive functions
+        function showDiscord() {
+            alert('Discord Davet Linki:\n\nBuraya kendi Discord sunucu linkinizi ekleyin!\n\nÖrnek: https://discord.gg/5XZ42z9y ');
+        }
+
+        function showRules() {
+            alert('TEŞKİLAT AİLE KURALLARI:\n\n1. Aile üyelerine saygısızlık yasaktır\n2. RP dışı kavga kesinlikle yasaktır\n3. Aile sırları dışarı sızdırılamaz\n4. Her üye sorumluluğunu bilmeli\n5. 1.7 Kuralına (NLR) uyulmalı\n6. Fail RP yapılmamalı\n\nDetaylar için Discord\'umuza katılın!');
+        }
+
+        // Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const smoke = document.querySelector('.smoke');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            smoke.style.transform = `translate(${x * 20}px, ${y * 20}px) scale(1.1)`;
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+                header.style.padding = '15px 50px';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.9)';
+                header.style.padding = '20px 50px';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
